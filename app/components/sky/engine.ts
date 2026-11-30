@@ -140,7 +140,7 @@ const GALAXY_ACCENT: Rgb = [195, 166, 255];
 const GALAXY_FAINT: Rgb = [154, 150, 184];
 /** How close the camera comes to the sun for the pilot's card. */
 const SUN_ZOOM = 2.4;
-const PILOT_CARD = ["pilot · jimuel jean untalan", "software engineer", "seeking a software internship", "read the dossier →"];
+const PILOT_CARD = ["pilot · jimuel jean untalan", "ai software engineer", "open to opportunities", "read the dossier →"];
 const MAX_SATS = 30;
 /** One satellite at 1.3 Earth radii goes round in 8 s; further out is slower, by Kepler's third law. */
 const SAT_W0 = (TAU / 8) * 1.3 ** 1.5;

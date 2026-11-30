@@ -5,7 +5,7 @@ import { pageMetadata } from "../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Projects | Jimuel Jean Untalan",
-  description: "Projects by software engineer Jimuel Jean Untalan, including the Enverga-Candelaria Library System, with AI recommendations, analytics, and library operations.",
+  description: "Projects by AI software engineer Jimuel Jean Untalan, including the Enverga-Candelaria Library System, with AI recommendations, analytics, and library operations.",
   path: "/projects",
 });
 

@@ -20,9 +20,9 @@ const youngSerif = Young_Serif({
   display: "swap",
 });
 
-const siteTitle = "Jimuel Jean Untalan | Software Engineer";
+const siteTitle = "Jimuel Jean Untalan | AI Software Engineer";
 const siteDescription =
-  "Portfolio of Jimuel Jean Untalan, a software engineer from Quezon, Philippines building reliable web applications with React, Node.js, databases, and cloud tooling.";
+  "Portfolio of Jimuel Jean Untalan, an AI software engineer from Quezon, Philippines building reliable web applications with React, Node.js, databases, and cloud tooling.";
 
 // The defaults for anything without its own, such as the 404 page. Canonicals belong to each page (lib/seo.ts).
 export const metadata: Metadata = {
@@ -54,7 +54,7 @@ const structuredData = {
     {
       "@type": "Person",
       name: "Jimuel Jean Untalan",
-      jobTitle: "Software Engineer",
+      jobTitle: "AI Software Engineer",
       description: siteDescription,
       address: {
         "@type": "PostalAddress",

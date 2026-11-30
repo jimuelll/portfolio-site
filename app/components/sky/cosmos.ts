@@ -135,8 +135,8 @@ const FAINT: Rgb = [146, 154, 184];
 const LOG_LINES = [
   "incoming transmission ···",
   "pilot    jimuel jean untalan",
-  "role     software engineer",
-  "status   open to internships",
+  "role     ai software engineer",
+  "status   open to opportunities",
   "base     quezon, ph · utc+8",
   `stack    ${coreStack.join(" · ")}`,
   "open the dossier →",
@@ -2084,7 +2084,7 @@ export class Cosmos {
     const a = smoothstep(1.4, 2.2, since) * out;
     if (a <= 0) return;
     this.ctx.font = `12px ${this.family}`;
-    this.put("software engineer · open to internships", ns.x - sx, ns.y - sy, STAR, 0.7 * a);
+    this.put("ai software engineer · open to opportunities", ns.x - sx, ns.y - sy, STAR, 0.7 * a);
     this.label("open the dossier", ns.x - sx, ns.y - sy + 26, "/about", false, a);
   }
 }
