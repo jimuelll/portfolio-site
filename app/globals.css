@@ -462,6 +462,19 @@ button { font: inherit; color: inherit; }
 .project-top { display: grid; gap: 20px; }
 @media (min-width: 861px) { .project-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px; align-items: start; } }
 .project-top .about-pitch { font-size: 14px; }
+/* Phones: name then screenshot first, the pitch and links under them; every feature waits behind "view more", in tighter tiles. */
+@media (max-width: 860px) {
+  .project-top { gap: 10px; }
+  .project-head { display: contents; }
+  .project-top > .gallery { order: 1; margin-bottom: 6px; }
+  .project-head > :not(.section-head) { order: 2; }
+  .project-card:not([data-open]) .highlights { display: none; }
+  .project-card[data-open] .highlights { animation: fade 0.3s ease-out both; }
+  .highlights { gap: 8px; }
+  .highlights > div { padding: 10px 12px; }
+  .highlights dt { font-size: 15px; }
+  .highlights dd { margin-top: 4px; font-size: 12.5px; line-height: 1.55; }
+}
 .launch-icon { flex: none; transition: translate 0.2s; }
 .project-links a:hover .launch-icon, .project-links a:focus-visible .launch-icon { translate: 2px -2px; }
 .see-more { display: inline-block; justify-self: start; padding: 4px 0; font: inherit; color: var(--accent); background: none; border: 0; cursor: pointer; }
