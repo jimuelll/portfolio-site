@@ -102,7 +102,7 @@ export function HomeSky() {
         <section className="wall-label fade-in" data-sky-avoid data-more={more || undefined}>
           <h1>Jimuel Jean Untalan</h1>
           <p className="role">
-            AI software engineer, open to opportunities
+            AI full-stack software engineer, open to opportunities
             {/* Phones and tablets only: it trails the role line, where there's room, rather than crowding the links. */}
             <button type="button" className="label-more" aria-expanded={more} aria-controls="label-extra" onClick={() => setMore((m) => !m)}>
               {more ? "less ↑" : "more ↓"}

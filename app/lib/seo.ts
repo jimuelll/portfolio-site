@@ -6,7 +6,7 @@ export const socialImage = {
   url: "/og-image.png",
   width: 2400,
   height: 1260,
-  alt: "Jimuel Jean Untalan, AI software engineer, beside a moon drawn in text characters",
+  alt: "Jimuel Jean Untalan, AI full-stack software engineer, beside a moon drawn in text characters",
 };
 
 /**

@@ -10,7 +10,7 @@ import { awards, coreStack, education, projects, toolkit, workflow } from "../li
 
 export const metadata: Metadata = pageMetadata({
   title: "About | Jimuel Jean Untalan",
-  description: "About Jimuel Jean Untalan, an AI software engineer and Computer Science student in Quezon, Philippines: education, skills, projects, and GitHub activity.",
+  description: "About Jimuel Jean Untalan, an AI full-stack software engineer and Computer Science student in Quezon, Philippines: education, skills, projects, and GitHub activity.",
   path: "/about",
 });
 
@@ -44,7 +44,7 @@ export default function AboutPage() {
         <aside className="dossier-id">
           <AboutPhoto />
           <h1>Jimuel Jean<br />Untalan</h1>
-          <p className="role-line"><span className="status-dot" aria-hidden="true" />AI software engineer</p>
+          <p className="role-line"><span className="status-dot" aria-hidden="true" />AI full-stack software engineer</p>
           <AboutNav sections={SECTIONS} />
           <RailFoot />
         </aside>
@@ -130,7 +130,7 @@ export default function AboutPage() {
           <section className="about-section" id="about-me">
             <div className="section-head"><h2>About Me</h2></div>
             <p className="about-pitch">
-              Ever since I was a kid, I&apos;ve been deeply fond of computers, so the career path was pretty clear, I wanna be an AI software engineer. Also fond of design, so I try to make my work visually appealing but functional. I&apos;m a Computer Science student at Manuel S. Enverga University Foundation in Quezon, Philippines, and I&apos;m looking to gain experience and contribute to real-world projects.
+              Ever since I was a kid, I&apos;ve been deeply fond of computers, so the career path was pretty clear, I wanna be an AI full-stack software engineer. Also fond of design, so I try to make my work visually appealing but functional. I&apos;m a Computer Science student at Manuel S. Enverga University Foundation in Quezon, Philippines, and I&apos;m looking to gain experience and contribute to real-world projects.
             </p>
             <div className="about-eggs">
               <p>oh yea one more thing, if u&apos;ve read this far, site has cool easter eggs so try to uncover &apos;em all</p>
