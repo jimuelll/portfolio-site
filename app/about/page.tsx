@@ -5,7 +5,7 @@ import { AboutPhoto } from "../components/about-photo";
 import { Constellation } from "../components/constellation";
 import { PageShell } from "../components/page-shell";
 import { RailFoot } from "../components/rail-foot";
-import { pageMetadata } from "../lib/seo";
+import { pageMetadata, siteOrigin } from "../lib/seo";
 import { awards, coreStack, education, projects, toolkit, workflow } from "../lib/portfolio";
 
 export const metadata: Metadata = pageMetadata({
@@ -32,6 +32,8 @@ const SECTIONS = [
   { id: "activity", label: "Activity" },
   { id: "about-me", label: "About Me" },];
 const ACTIVITY_WEEKS = 36;
+// Tells answer engines this page is about the Person defined in the layout's schema.
+const profilePage = { "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: { "@id": `${siteOrigin ?? ""}/#person` } };
 
 /**
  * A dossier: who, how to reach, and the CV stay pinned on the left while the record reads
@@ -40,6 +42,7 @@ const ACTIVITY_WEEKS = 36;
 export default function AboutPage() {
   return (
     <PageShell wide centered>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePage) }} />
       <div className="dossier plated">
         <aside className="dossier-id">
           <AboutPhoto />

@@ -3,7 +3,8 @@ import { Young_Serif } from "next/font/google";
 import localFont from "next/font/local";
 import { GuestOrb } from "./components/guest-orb";
 import { SkyCanvas } from "./components/sky/sky-canvas";
-import { SITE_NAME, siteOrigin, socialImage } from "./lib/seo";
+import { education, profile, projects, toolkit } from "./lib/portfolio";
+import { SITE_NAME, siteDesign, siteOrigin, socialImage } from "./lib/seo";
 import "./globals.css";
 
 const geistMono = localFont({
@@ -48,48 +49,48 @@ export const metadata: Metadata = {
   },
 };
 
+const origin = siteOrigin ?? "";
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
+      "@id": `${origin}/#person`,
       name: "Jimuel Jean Untalan",
       jobTitle: "AI Full-Stack Software Engineer",
       description: siteDescription,
+      image: `${origin}${profile.avatar}`,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Quezon",
         addressCountry: "PH",
       },
+      alumniOf: { "@type": "CollegeOrUniversity", name: education[0].place },
       sameAs: ["https://github.com/jimuelll", "https://www.linkedin.com/in/jimuel-jean/"],
-      knowsAbout: [
-        "TypeScript",
-        "React",
-        "Next.js",
-        "Node.js",
-        "Express",
-        "MySQL",
-        "PostgreSQL",
-        "WebSockets",
-        "Cloudflare",
-      ],
+      knowsAbout: toolkit.flatMap((t) => t.items.split(", ")),
       ...(siteOrigin ? { url: siteOrigin } : {}),
     },
     {
       "@type": "WebSite",
+      "@id": `${origin}/#website`,
       name: SITE_NAME,
-      description: siteDescription,
+      description: `${siteDescription} ${siteDesign}`,
+      author: { "@id": `${origin}/#person` },
+      keywords: "creative developer portfolio, interactive portfolio, ASCII art website, WebGL portfolio, space themed portfolio, voxel art, unique portfolio design",
       ...(siteOrigin ? { url: siteOrigin } : {}),
     },
-    {
-      "@type": "SoftwareApplication",
-      name: "Enverga-Candelaria Library System",
-      applicationCategory: "EducationalApplication",
-      operatingSystem: "Web",
-      url: "https://euc-lib.vercel.app",
-      description:
-        "A full-stack library services platform with semantic recommendations, AI-assisted analytics, real-time notifications, and role-based workflows.",
-    },
+    ...projects
+      .filter((p) => p.status === "launched")
+      .map((p) => ({
+        "@type": "SoftwareApplication",
+        name: p.name,
+        applicationCategory: "WebApplication",
+        operatingSystem: "Web",
+        description: p.summary,
+        author: { "@id": `${origin}/#person` },
+        url: p.links[0]?.href,
+        ...(p.gallery?.[0] ? { screenshot: `${origin}${p.gallery[0].src}` } : {}),
+      })),
   ],
 };
 
