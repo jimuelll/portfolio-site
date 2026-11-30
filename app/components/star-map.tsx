@@ -406,7 +406,8 @@ export function StarMap({ entries, onClose }: { entries: GuestEntry[]; onClose: 
               const timing = { "--d": `${TRACE_START + (i - 1) * seg}s`, "--t": `${seg}s` } as CSSProperties;
               return (
                 <g key={s.entry.id}>
-                  <line className="map-seg" x1={p.x} y1={p.y} x2={s.x} y2={s.y} pathLength={1} vectorEffect="non-scaling-stroke" style={timing} />
+                  <line className="map-seg" x1={p.x} y1={p.y} x2={s.x} y2={s.y} pathLength={1} strokeWidth={1 / view.k} style={timing} />
+                  {/* No non-scaling-stroke here: Chromium then measures the dash in screen pixels, ignoring pathLength, and the hidden line shows. */}
                   <circle
                     className="map-spark"
                     r={2.6 / view.k}

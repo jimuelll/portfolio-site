@@ -185,7 +185,7 @@ function sharedPrinter(family: string) {
   return shared;
 }
 // Start compiling as soon as this loads, alongside hydration, so the shaders are usually done before the first frame.
-if (typeof document !== "undefined" && document.body) sharedPrinter(getComputedStyle(document.body).fontFamily || "monospace");
+if (typeof document !== "undefined" && document.body) sharedPrinter(getComputedStyle(document.body).getPropertyValue("--mono").trim() || "monospace");
 export function isLand(lon: number, lat: number) {
   const x = Math.floor((((lon / TAU + 0.5) % 1) + 1) % 1 * 128) % 128;
   const y = Math.min(63, Math.max(0, Math.floor((0.5 - lat / Math.PI) * 64)));

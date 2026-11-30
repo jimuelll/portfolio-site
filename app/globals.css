@@ -132,7 +132,8 @@ button { font: inherit; color: inherit; }
   align-items: center;
   gap: 28px;
   top: 18px;
-  padding: 9px 20px;
+  /* Left side wider: the ✦ on "sky" hangs 5px left of the link and needs room inside the pill. */
+  padding: 9px 20px 9px 28px;
   font-size: 13px;
   width: max-content;
   margin-inline: auto;
@@ -179,7 +180,8 @@ button { font: inherit; color: inherit; }
   background: radial-gradient(circle 1.5px at 50% 1.5px, var(--fg) 98%, transparent);
   rotate: 216deg;
 }
-.toggle-pad button > span { display: inline-block; rotate: calc(var(--hold, 0) * -200deg); }
+/* A fixed box: ☾ ☼ ⊕ ✧ differ in width, and the pill sizes to its content, so a bare glyph shifted the whole header. */
+.toggle-pad button > span { display: inline-block; width: 1em; height: 1em; text-align: center; rotate: calc(var(--hold, 0) * -200deg); }
 /* Hangs just under the pill while Earth unlocks; the nav is the positioning parent. */
 .egg-note {
   position: absolute;
@@ -610,6 +612,25 @@ button { font: inherit; color: inherit; }
   transition: background-color 0.2s, color 0.2s;
 }
 .cv-btn:hover { background: var(--accent); color: var(--bg); }
+.cv-btn:disabled { opacity: 0.6; cursor: progress; }
+/* Side by side even in the 216px rail: a little less padding than a lone .cv-btn so both fit. */
+.rail-btns { display: flex; gap: 8px; }
+.rail-btns .cv-btn { padding-inline: 10px; }
+.label-btns { display: inline-flex; flex-wrap: wrap; gap: 0 4px; }
+
+/* The contact form: the CV viewer's sheet, narrower, holding a mail form. */
+.cv-viewer.contact-modal { width: min(460px, calc(100vw - 32px)); }
+.contact-form { display: grid; gap: 14px; padding: 18px 16px 20px; }
+.contact-form label { display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
+.contact-form :is(input, textarea) {
+  width: 100%; padding: 8px 10px; font: inherit; font-size: 13px; color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 4%, transparent); border: 1px solid var(--line); border-radius: 0; resize: vertical;
+}
+.contact-form :is(input, textarea):focus { outline: none; border-color: var(--accent); }
+.contact-form .cv-btn { justify-self: start; margin-top: 4px; }
+.contact-trap { position: absolute; left: -9999px; }
+.contact-error { font-size: 12px; color: var(--accent); }
+.contact-done { padding: 32px 16px; font-size: 13px; text-align: center; }
 
 /* The CV viewer: a sheet over the page, the scan printed in the theme's ink the way the photo is (see .photo-frame). */
 .cv-viewer {
@@ -1020,7 +1041,6 @@ button { font: inherit; color: inherit; }
 .map-seg {
   stroke: var(--fg);
   stroke-opacity: 0.4;
-  stroke-width: 1;
   stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -1158,7 +1178,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 640px) { .guest-orb { top: 8px; } }
 @media (max-width: 360px) { .guest-orb { right: 4px; } }
 @media (pointer: coarse) {
-  .guest-compose :is(input, textarea) { font-size: 16px; }
+  .guest-compose :is(input, textarea), .contact-form :is(input, textarea) { font-size: 16px; }
   .orb-body { width: 44px; height: 44px; }
   .orb-close { padding: 12px; margin: -12px; }
   .guest-send { min-height: 44px; }

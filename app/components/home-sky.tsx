@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { useSkyStats } from "./sky/sky-canvas";
+import { ContactButton } from "./contact-button";
 import { CvReceiver } from "./cv-receiver";
 import { SecretCount } from "./secret-count";
 import { Socials } from "./socials";
@@ -117,8 +118,11 @@ export function HomeSky() {
             </blockquote>
           </div>
           <div className="actions">
-            <Socials />
-            <CvReceiver />
+            <Socials only={["github", "linkedin"]} />
+            <span className="label-btns">
+              <ContactButton className="cv-receiver" />
+              <CvReceiver />
+            </span>
           </div>
         </section>
       </main>

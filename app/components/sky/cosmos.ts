@@ -266,7 +266,7 @@ export class Cosmos {
 
   constructor(stage: Stage = "voyage", from?: { x: number; y: number }) {
     this.stage = stage;
-    this.family = getComputedStyle(document.body).fontFamily || "monospace";
+    this.family = getComputedStyle(document.body).getPropertyValue("--mono").trim() || "monospace";
     this.canvas.className = "cosmos-canvas";
     this.canvas.setAttribute("aria-hidden", "true");
     document.body.append(this.canvas);

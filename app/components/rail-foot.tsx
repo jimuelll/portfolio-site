@@ -1,3 +1,4 @@
+import { ContactButton } from "./contact-button";
 import { CvButton } from "./cv-button";
 
 /** The foot of the side rail on the about and projects pages: how to reach you, and the CV. */
@@ -10,7 +11,10 @@ export function RailFoot({ className = "" }: { className?: string }) {
         <li><a className="ink-link" href="https://www.linkedin.com/in/jimuel-jean/" target="_blank" rel="noopener noreferrer">linkedin</a></li>
         <li>Quezon, PH · UTC+8</li>
       </ul>
-      <CvButton />
+      <div className="rail-btns">
+        <CvButton />
+        <ContactButton />
+      </div>
     </div>
   );
 }
