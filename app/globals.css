@@ -380,6 +380,12 @@ button { font: inherit; color: inherit; }
   .label-btns { column-gap: 6px; }
   .cv-receiver { padding-inline: 6px; font-size: 12px; }
 }
+/* 360px Androids: a touch smaller again, or the buttons drop under the socials by a few pixels. */
+@media (max-width: 400px) {
+  .actions { column-gap: 6px; }
+  .label-btns { column-gap: 4px; }
+  .cv-receiver { padding-inline: 5px; font-size: 11px; }
+}
 .socials { margin-top: 10px; }
 .socials .sep { opacity: 0.4; }
 .socials a { opacity: 0.7; }
