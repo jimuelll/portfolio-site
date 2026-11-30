@@ -10,6 +10,17 @@ import { RailFoot } from "./rail-foot";
 const launched = projects.filter((p) => p.status === "launched");
 const SECTIONS = launched.map((p) => ({ id: p.slug, label: p.name }));
 
+/** The outbound-link mark: a ✦ shooting off up-right, trailing two dashes, in place of a plain ↗. */
+function LaunchIcon() {
+  return (
+    <svg className="launch-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path d="M11.5 1 12.3 3.7 15 4.5 12.3 5.3 11.5 8 10.7 5.3 8 4.5 10.7 3.7Z" fill="currentColor" />
+      <path d="M2 14 4.6 11.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" opacity="0.35" />
+      <path d="M5.9 10.1 8.4 7.6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" opacity="0.75" />
+    </svg>
+  );
+}
+
 /**
  * Every launched project, one plate after another, so a skim down the page sees all of them. The rail marks the one
  * being read and jumps between them; arriving for one (/projects#slug, from a star on the home sky) lands on it.
@@ -48,6 +59,8 @@ export function ProjectDossier() {
             >
               {/* What kind of thing it is, its name, what it does in one line, and the way in, all before the screenshots,
                   so a skim gets the point and the link without scrolling past them. */}
+              {/* Desktop: the head beside the screenshots, so the card's top is half as tall. */}
+              <div className="project-top">
               <div className="project-head">
                 <div className="section-head">
                   <p className="project-kind">{project.kind}</p>
@@ -62,14 +75,14 @@ export function ProjectDossier() {
                 <p className="project-links">
                   {project.links.map((l) => (
                     <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
-                      {l.label} <span aria-hidden="true">↗</span>
+                      {l.label} <LaunchIcon />
                     </a>
                   ))}
                 </p>
               </div>
               {project.gallery && <ProjectGallery shots={project.gallery} />}
-              {/* The long parts wait behind "more details"; the first two highlights always show, since they're the best of it. */}
-              <p className="about-pitch project-extra" id={`${project.slug}-summary`}>{project.summary}</p>
+              </div>
+              {/* The long parts wait behind "view more"; the first four highlights always show, since they're the best of it. */}
               {project.highlights && (
                 <dl className="highlights" id={`${project.slug}-highlights`}>
                   {project.highlights.map((h) => (
@@ -80,6 +93,7 @@ export function ProjectDossier() {
                   ))}
                 </dl>
               )}
+              <p className="about-pitch project-extra" id={`${project.slug}-summary`}>{project.summary}</p>
               <div className="project-extra" id={`${project.slug}-more`}>
                 <p className="label">stack</p>
                 <ul className="tags">{project.stack.map((s) => <li key={s}>{s}</li>)}</ul>

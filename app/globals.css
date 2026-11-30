@@ -434,13 +434,12 @@ button { font: inherit; color: inherit; }
 .gallery-thumbs button { padding: 0; background: none; cursor: pointer; opacity: 0.6; transition: opacity 0.15s, border-color 0.15s; }
 .gallery-thumbs button:hover, .gallery-thumbs button:focus-visible { opacity: 1; }
 .gallery-thumbs button[aria-pressed="true"] { opacity: 1; border-color: var(--accent); }
-/* Features as rows, name beside what it does: the names scan down one edge, and the text gets a full line to read along. */
-.highlights { display: grid; margin: 0; }
-.highlights > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
-.highlights > div:first-child { padding-top: 0; border-top: 0; }
-.highlights dt { font-family: var(--serif); font-size: 16px; line-height: 1.4; }
-.highlights dd { margin: 0; font-size: 14px; line-height: 1.65; color: color-mix(in srgb, var(--fg) 88%, transparent); }
-@media (max-width: 640px) { .highlights > div { grid-template-columns: minmax(0, 1fr); } }
+/* Highlights as small tiles, two across, each short enough to read at a glance. */
+.highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.highlights > div { padding: 14px 16px; background: color-mix(in srgb, var(--fg) 4%, transparent); border: 1px solid var(--line); }
+.highlights dt { font-family: var(--serif); font-size: 16px; line-height: 1.3; }
+.highlights dd { margin: 6px 0 0; font-size: 13px; line-height: 1.65; color: var(--muted); }
+@media (max-width: 640px) { .highlights { grid-template-columns: minmax(0, 1fr); } }
 /* The way in, as buttons: the live site first and strongest, the source beside it. */
 .project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; font-size: 13px; }
 .project-links a {
@@ -458,8 +457,13 @@ button { font: inherit; color: inherit; }
 .project-meta { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 0; margin: 0; font-size: 13px; }
 .project-meta li { white-space: nowrap; }
 .project-meta li::before { content: "✦"; margin-right: 6px; color: var(--accent); font-size: 10px; vertical-align: 1px; }
-.project-card:not([data-open]) :is(.project-extra, .highlights > div:nth-child(n+3)) { display: none; }
-.project-card[data-open] :is(.project-extra, .highlights > div:nth-child(n+3)) { animation: fade 0.3s ease-out both; }
+.project-card:not([data-open]) :is(.project-extra, .highlights > div:nth-child(n+5)) { display: none; }
+.project-card[data-open] :is(.project-extra, .highlights > div:nth-child(n+5)) { animation: fade 0.3s ease-out both; }
+.project-top { display: grid; gap: 20px; }
+@media (min-width: 861px) { .project-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px; align-items: start; } }
+.project-top .about-pitch { font-size: 14px; }
+.launch-icon { flex: none; transition: translate 0.2s; }
+.project-links a:hover .launch-icon, .project-links a:focus-visible .launch-icon { translate: 2px -2px; }
 .see-more { display: inline-block; justify-self: start; padding: 4px 0; font: inherit; color: var(--accent); background: none; border: 0; cursor: pointer; }
 .see-more:hover, .see-more:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .orbit-list { list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--line); }
@@ -1211,9 +1215,6 @@ button { font: inherit; color: inherit; }
   .narrow-foot .contact-line { padding-top: 0; border-top: 0; }
 
   /* Lists that read as a wall of text get rules between their items. */
-  .highlights { gap: 0; }
-  .highlights > div { padding: 14px 0; border-top: 1px solid var(--line); }
-  .highlights > div:first-child { padding-top: 0; border-top: 0; }
   .toolkit-groups dt { padding-top: 10px; border-top: 1px solid var(--line); }
   .toolkit-groups dt:first-child { padding-top: 0; border-top: 0; }
   /* The card header already draws a rule, so a list right under it starts without its own. */

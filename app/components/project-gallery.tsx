@@ -13,7 +13,7 @@ export function ProjectGallery({ shots }: { shots: NonNullable<Project["gallery"
   return (
     <figure className="gallery" style={{ "--shot-ratio": ratio } as React.CSSProperties}>
       <div className="gallery-main">
-        <Image key={shot.src} src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} sizes="(max-width: 860px) 100vw, 40rem" loading="eager" />
+        <Image key={shot.src} src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} sizes="(max-width: 860px) 100vw, 26rem" loading="eager" />
       </div>
       <figcaption aria-live="polite">{shot.caption}</figcaption>
       {shots.length > 1 && (
