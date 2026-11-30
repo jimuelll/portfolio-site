@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useRef, useState, type KeyboardEvent as KeyEvent } from "react";
+import { flushSync } from "react-dom";
 import { DEPART_CANCEL_EVENT, DEPART_EVENT, DEPART_SECONDS, GO_EVENT, HYPERDRIVE_EVENT, HYPER_SECONDS, NAV_EVENT, NOTE_EVENT, SUNRISE_CLASS, TURN_SECONDS, exposure, type NavTarget } from "./sky/engine";
 import type { Cosmos, Stage } from "./sky/cosmos";
 import { markSecret } from "./sky/secrets";
@@ -24,6 +25,8 @@ const UNLOCK_LOCK = 2500;
 const UNLOCK_NOTE = 3800;
 /** How long colours take to ease over on inner pages (the ring pulse runs about twice as long). Matches globals.css. */
 const FADE_MS = 500;
+/** The circle reveal on inner pages, from the toggle out to the farthest corner. */
+const REVEAL_MS = 600;
 /** Holding the toggle is a launch: at three seconds you lift off into the voyage, at five you arrive at the solar system. */
 const LIFTOFF_MS = 3000;
 const ARRIVE_MS = 5000;
@@ -220,24 +223,31 @@ export function TopNav() {
     };
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Inner pages have no moon or sun to eclipse, so every colour eases over together while a thin ring pulses
-    // out of the toggle. Nothing covers the page, so it keeps scrolling and taking clicks throughout.
-    if (pathname !== "/" && !reduced && plain(next) && plain(root.dataset.theme)) {
-      const b = button.current?.getBoundingClientRect();
-      if (b) {
-        const ring = document.createElement("i");
-        ring.className = "theme-ring";
-        ring.setAttribute("aria-hidden", "true");
-        ring.style.left = `${b.left + b.width / 2}px`;
-        ring.style.top = `${b.top + b.height / 2}px`;
-        document.body.append(ring);
-        window.setTimeout(() => ring.remove(), FADE_MS * 2 + 100);
+    // Inner pages have no moon or sun to eclipse, so the new theme spreads out from the toggle in a growing circle.
+    // Browsers without View Transitions fall back to every colour easing over together.
+    // Leaving Earth reveals too; going into Earth keeps its zoom, and the galaxy keeps its own way in and out.
+    if (pathname !== "/" && !reduced && plain(next) && root.dataset.theme !== "deep") {
+      const swap = () => {
+        // The sky switches at once instead of playing its eclipse; it reads the class in a microtask.
+        root.classList.add(SUNRISE_CLASS);
+        flushSync(commit);
+        requestAnimationFrame(() => root.classList.remove(SUNRISE_CLASS));
+      };
+      if (!document.startViewTransition) {
+        fadeColours();
+        swap();
+        return;
       }
-      fadeColours();
-      // The sky switches at once instead of playing its eclipse; it reads the class in a microtask.
-      root.classList.add(SUNRISE_CLASS);
-      commit();
-      requestAnimationFrame(() => root.classList.remove(SUNRISE_CLASS));
+      const b = button.current?.getBoundingClientRect();
+      const x = b ? b.left + b.width / 2 : innerWidth;
+      const y = b ? b.top + b.height / 2 : 0;
+      const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      document.startViewTransition(swap).ready.then(() => {
+        root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+          { duration: REVEAL_MS, easing: "cubic-bezier(0.4, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
+        );
+      });
       return;
     }
 

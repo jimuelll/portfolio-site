@@ -10,23 +10,17 @@
     --fg 0.3s ease var(--text-turn-delay, 0.6s),
     --accent 0.3s ease var(--text-turn-delay, 0.6s);
 }
-/* Inner pages: every colour eases over together, with no delay, while a thin ring pulses out of the toggle
-   (top-nav.tsx places it). Nothing covers the page, so it stays live. */
+/* Every colour eases over together, with no delay: landing from the cosmos, and inner pages in browsers without
+   View Transitions. Nothing covers the page, so it stays live. */
 :root.theme-fading {
   transition: --bg 0.5s ease, --fg 0.5s ease, --accent 0.5s ease;
 }
 /* While the theme colours ease, nothing runs a transition of its own on top: each would restart on every step of the
    colours and trail behind the rest of the page. */
 :root:is(.theme-turning, .theme-fading) *, :root:is(.theme-turning, .theme-fading) *::before, :root:is(.theme-turning, .theme-fading) *::after { transition: none !important; }
-.theme-ring {
-  position: fixed; z-index: 1000; width: 20px; height: 20px; translate: -50% -50%;
-  border: 1px solid var(--accent); border-radius: 50%; pointer-events: none;
-  animation: theme-ring 1s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
-}
-@keyframes theme-ring {
-  from { width: 20px; height: 20px; opacity: 0.9; }
-  to { width: 520px; height: 520px; opacity: 0; }
-}
+/* Inner pages: the new theme grows out of the toggle in a circle over the old one (top-nav.tsx animates the clip).
+   Both snapshots sit still and opaque, so only the circle moves. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 /* Night is the default: a moon. Day is a sun in the same place; switching between them is an eclipse.
    Twilight is a hidden third theme (Earth), reached by flicking the toggle five times fast. */
@@ -45,8 +39,8 @@
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #eaf0f8;
-  --fg: #1c2840;
+  --bg: #efe9df;
+  --fg: #1f2433;
   /* The day's red, deeper than the sun on the canvas so small accent labels hold 4.5:1 where the paper tones at its edges. */
   --accent: #a63a1b;
   /* Ink on paper loses contrast faster as it thins than light on dark does, so its secondary inks stay stronger. */
@@ -368,15 +362,23 @@ button { font: inherit; color: inherit; }
 
 /* The CV receiver, on the label: a shooting star, a sunbeam or a satellite's pod comes down onto it. */
 .cv-receiver {
-  margin-right: -6px; padding: 2px 6px; white-space: nowrap; cursor: pointer;
-  color: var(--fg); background: none; border: 0;
+  padding: 4px 10px; white-space: nowrap; cursor: pointer;
+  color: var(--accent); background: color-mix(in srgb, var(--bg) 85%, transparent);
+  border: 1px solid var(--accent);
+  transition: background-color 0.2s, color 0.2s;
 }
-.cv-receiver:hover, .cv-receiver:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.cv-receiver:hover, .cv-receiver:focus-visible { background: var(--accent); color: var(--bg); }
 /* Caught: a quick pulse as the delivery lands. */
 .cv-receiver.caught { animation: cv-caught 0.6s ease-out; }
 @keyframes cv-caught {
   from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); }
   to { box-shadow: 0 0 0 14px transparent; }
+}
+/* Phones: tighter, so the socials and both buttons share one line. */
+@media (max-width: 640px) {
+  .actions { column-gap: 8px; }
+  .label-btns { column-gap: 6px; }
+  .cv-receiver { padding-inline: 6px; font-size: 12px; }
 }
 .socials { margin-top: 10px; }
 .socials .sep { opacity: 0.4; }
@@ -616,7 +618,7 @@ button { font: inherit; color: inherit; }
 /* Side by side even in the 216px rail: a little less padding than a lone .cv-btn so both fit. */
 .rail-btns { display: flex; gap: 8px; }
 .rail-btns .cv-btn { padding-inline: 10px; }
-.label-btns { display: inline-flex; flex-wrap: wrap; gap: 0 4px; }
+.label-btns { display: inline-flex; flex-wrap: wrap; gap: 6px 8px; }
 
 /* The contact form: the CV viewer's sheet, narrower, holding a mail form. */
 .cv-viewer.contact-modal { width: min(460px, calc(100vw - 32px)); }
