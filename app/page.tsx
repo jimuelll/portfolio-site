@@ -3,8 +3,8 @@ import { HomeSky } from "./components/home-sky";
 import { pageMetadata } from "./lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Jimuel Jean Untalan | AI Full-Stack Software Engineer",
-  description: "Portfolio of Jimuel Jean Untalan, an AI full-stack software engineer from Quezon, Philippines building reliable web applications with React, Node.js, databases, and cloud tooling.",
+  title: "Jimuel Jean Untalan | Full-Stack Engineer (AI)",
+  description: "Portfolio of Jimuel Jean Untalan, a Full-Stack Engineer (AI) from Quezon, Philippines building reliable web applications with React, Node.js, databases, and cloud tooling.",
   path: "/",
 });
 

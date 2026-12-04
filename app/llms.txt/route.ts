@@ -10,7 +10,7 @@ export function GET() {
   const launched = projects.filter((p) => p.status === "launched");
   const body = `# Jimuel Jean Untalan
 
-> AI full-stack software engineer and Computer Science student from Quezon, Philippines. Builds full-stack web apps with React, TypeScript, Node.js, Python and SQL, ships AI features (RAG, embeddings, LLM analytics) into real projects, and works with AI coding agents.
+> Full-Stack Engineer (AI) and Computer Science student from Quezon, Philippines. Builds full-stack web apps with React, TypeScript, Node.js, Python and SQL, ships AI features (RAG, embeddings, LLM analytics) into real projects, and works with AI coding agents.
 
 ## About this site
 
